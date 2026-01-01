@@ -8,7 +8,8 @@ class ProfileAfterLogin extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(ProfileController());
+   final controller = Get.find<ProfileController>();
+
 
     return Scaffold(
       backgroundColor: Colors.grey.shade200,
@@ -28,17 +29,22 @@ class ProfileAfterLogin extends StatelessWidget {
             child: Column(
               children: [
                 // Header
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: const [
-                    Text(
-                      "PROFILE",
-                      style:
-                          TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
-                    ),
-                    Icon(Icons.settings),
-                  ],
-                ),
+             Row(
+  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  children: [
+    const Text(
+      "PROFILE",
+      style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+    ),
+    GestureDetector(
+      onTap: () {
+        Get.toNamed('/settings');
+      },
+      child: const Icon(Icons.settings),
+    ),
+  ],
+),
+
 
                 Divider(color: Colors.grey.shade400),
 
@@ -53,11 +59,17 @@ class ProfileAfterLogin extends StatelessWidget {
                   ),
                   child: Row(
                     children: [
-                      CircleAvatar(
-                        radius: 36,
-                        backgroundImage:
-                            NetworkImage(controller.image.value),
-                      ),
+                   CircleAvatar(
+  radius: 36,
+  backgroundColor: Colors.grey.shade300,
+  backgroundImage: controller.image.value.isNotEmpty
+      ? NetworkImage(controller.image.value)
+      : null,
+  child: controller.image.value.isEmpty
+      ? const Icon(Icons.person, size: 36, color: Colors.grey)
+      : null,
+),
+
                       const SizedBox(width: 16),
                       Expanded(
                         child: Column(
@@ -80,7 +92,12 @@ class ProfileAfterLogin extends StatelessWidget {
 
                 const SizedBox(height: 16),
 
-                _menuTile(Icons.edit, "EDIT PROFILE"),
+                _menuTile(Icons.edit, "EDIT PROFILE", onTap: () {
+                  if (!Get.isRegistered<ProfileController>()) {
+      Get.put(ProfileController());
+    }
+                  Get.toNamed('/edit-profile');
+                }),
                 _menuTile(Icons.location_on, "SAVED ADDRESS"),
                 _menuTile(Icons.shopping_bag, "MY ORDERS"),
                 _menuTile(Icons.favorite, "WISHLIST"),
@@ -97,22 +114,25 @@ class ProfileAfterLogin extends StatelessWidget {
     );
   }
 
-  Widget _menuTile(IconData icon, String title) {
-    return Container(
-      margin: const EdgeInsets.symmetric(vertical: 6),
-      padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.grey.shade300),
-      ),
-      child: Row(
-        children: [
-          Icon(icon, color: AppColors.oliveGreen),
-          const SizedBox(width: 16),
-          Text(title,
-              style:
-                  const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
-        ],
+  Widget _menuTile(IconData icon, String title,{VoidCallback? onTap}) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        margin: const EdgeInsets.symmetric(vertical: 6),
+        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: Colors.grey.shade300),
+        ),
+        child: Row(
+          children: [
+            Icon(icon, color: AppColors.oliveGreen),
+            const SizedBox(width: 16),
+            Text(title,
+                style:
+                    const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+          ],
+        ),
       ),
     );
   }

@@ -17,31 +17,26 @@ class ProfileController extends GetxController {
     super.onInit();
     fetchProfile();
   }
+Future<void> fetchProfile() async {
+  try {
+    isLoading.value = true;
 
-  Future<void> fetchProfile() async {
-    try {
-      isLoading.value = true;
+    final prefs = await SharedPreferences.getInstance();
 
-      final prefs = await SharedPreferences.getInstance();
-      final token = prefs.getString('token');
+    name.value = prefs.getString('name') ?? '';
+    email.value = prefs.getString('email') ?? '';
 
-      final response = await ApiService.get(
-        AppUrls.profileUrl,
-        token!,
-      );
+    phone.value = '';
+    memberSince.value = '';
+    image.value = ''; // backend does not provide avatar
 
-      if (response['success'] == true) {
-        final data = response['data'];
-        name.value = data['name'];
-        email.value = data['email'];
-        phone.value = data['phone'];
-        memberSince.value = data['member_since'];
-        image.value = data['image'];
-      }
-    } catch (e) {
-      Get.snackbar("Error", e.toString());
-    } finally {
-      isLoading.value = false;
-    }
+  } catch (e) {
+    Get.snackbar("Error", e.toString());
+  } finally {
+    isLoading.value = false;
   }
+}
+
+
+
 }

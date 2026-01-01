@@ -1,4 +1,5 @@
 import 'package:ecommerce_app/app/modules/home/views/home_bottom_nav.dart';
+import 'package:ecommerce_app/app/modules/profile/view/profile_main.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../modules/home/controllers/bottom_nav_controller.dart';
@@ -25,7 +26,7 @@ class MainNavHolder extends StatelessWidget {
             controller.isLoggedIn.value
                 ? const CartScreen()
                 : const CartBeforeLogin(),
-            const ProfileBeforeLogin(),
+            const ProfileScreen(),
           ],
         ),
         bottomNavigationBar: const HomeBottomNav(),

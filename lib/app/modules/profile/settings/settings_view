@@ -1,0 +1,99 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import '../../../core/constants/app_colors.dart';
+
+class SettingsView extends StatelessWidget {
+  const SettingsView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.grey.shade200,
+      body: SafeArea(
+        child: Container(
+          margin: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(26),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              /// Header
+              Row(
+                children: [
+                  GestureDetector(
+                    onTap: () => Get.back(),
+                    child: const Icon(Icons.arrow_back),
+                  ),
+                  const SizedBox(width: 12),
+                  const Text(
+                    "SETTINGS",
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
+              ),
+
+              const Divider(height: 30),
+
+              _item("Change Password", onTap: () {
+                // Get.toNamed('/change-password');
+              }),
+
+              _item("Language", onTap: () {
+                // language screen
+              }),
+
+              _switchItem("App Theme"),
+
+              _item("Privacy & Security", onTap: () {}),
+
+              const SizedBox(height: 10),
+
+              _dangerItem("Delete Account", onTap: () {
+                // confirm delete
+              }),
+
+              _dangerItem("Logout", onTap: () {
+                // logout logic
+              }),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _item(String title, {VoidCallback? onTap}) {
+    return ListTile(
+      title: Text(title),
+      trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+      onTap: onTap,
+    );
+  }
+
+  Widget _switchItem(String title) {
+    return ListTile(
+      title: Text(title),
+      trailing: Switch(
+        value: false,
+        activeColor: AppColors.oliveGreen,
+        onChanged: (val) {},
+      ),
+    );
+  }
+
+  Widget _dangerItem(String title, {VoidCallback? onTap}) {
+    return ListTile(
+      title: Text(
+        title,
+        style: const TextStyle(color: Colors.red),
+      ),
+      onTap: onTap,
+    );
+  }
+}

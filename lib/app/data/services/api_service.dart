@@ -42,5 +42,26 @@ class ApiService {
     throw Exception("API ${response.statusCode}");
   }
 }
+static Future<Map<String, dynamic>> patch(
+  String url,
+  String token,
+  Map<String, dynamic> body,
+) async {
+  final response = await http.patch(
+    Uri.parse(url),
+    headers: {
+      "Content-Type": "application/json",
+      "Accept": "application/json",
+      "Authorization": "Bearer $token",
+    },
+    body: jsonEncode(body),
+  );
+
+  if (response.statusCode == 200) {
+    return jsonDecode(response.body);
+  } else {
+    throw Exception("API ${response.statusCode}: ${response.body}");
+  }
+}
 
 }

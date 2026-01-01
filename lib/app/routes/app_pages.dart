@@ -21,6 +21,8 @@ import 'package:ecommerce_app/app/modules/detailed_page/bindings/detailed_page_b
 import 'package:ecommerce_app/app/modules/detailed_page/view/detailed_screen.dart';
 import 'package:ecommerce_app/app/modules/home/bindings/home_binding.dart';
 import 'package:ecommerce_app/app/modules/home/views/main_nav_holder.dart';
+import 'package:ecommerce_app/app/modules/profile/settings/settings_view';
+import 'package:ecommerce_app/app/modules/profile/view/edit_profile.dart';
 import 'package:ecommerce_app/app/modules/splash/bindings/splash_binding.dart';
 import 'package:get/get.dart';
 
@@ -79,6 +81,14 @@ class AppPages {
         ),
 GetPage(name: '/otp', page: () => const OtpVerificationScreen()),
 GetPage(name: '/reset-password', page: () => const ResetPasswordScreen()),
+GetPage(
+  name: '/edit-profile',
+  page: () => const EditProfileScreen(),
+),
+GetPage(
+  name: '/settings',
+  page: () => const SettingsView(),
+),
 
   ];
 }

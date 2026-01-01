@@ -12,8 +12,8 @@ class AppUrls {
 
   /// profile
   static const String profileUrl = "$baseUrl/api/users/me";
-  // static const String updateProfileUrl = "$baseUrl/auth/changeProfile";
-  // static const String deleteAccountUrl = '$baseUrl/auth/deleteAccount';
+   static const String updateProfileUrl = "$baseUrl/api/auth/changeProfile";
+   static const String deleteAccountUrl = '$baseUrl/api/auth/deleteAccount';
   
 
 

@@ -42,11 +42,17 @@ class AuthController extends GetxController {
     isLoggedIn.value = token != null && token.isNotEmpty;
   }
 
-  Future<void> loginSuccess(String token) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('token', token);
-    isLoggedIn.value = true;
-  }
+Future<void> loginSuccess(String token, Map<String, dynamic> user) async {
+  final prefs = await SharedPreferences.getInstance();
+
+  await prefs.setString('token', token);
+  await prefs.setString('name', user['name'] ?? '');
+  await prefs.setString('email', user['email'] ?? '');
+
+  print("✅ TOKEN SAVED => $token");
+
+  isLoggedIn.value = true;
+}
 
   Future<void> logout() async {
     final prefs = await SharedPreferences.getInstance();
@@ -75,6 +81,8 @@ class AuthController extends GetxController {
           "Success",
           response["message"] ?? "Registered successfully",
         );
+        print("LOGIN RESPONSE => $response");
+
         Get.offNamed('/login');
       } else {
         Get.snackbar(
@@ -91,31 +99,41 @@ class AuthController extends GetxController {
 
   // ---------------- SIGN IN ----------------
 
-  Future<void> signIn() async {
-    try {
-      isLoading.value = true;
+ Future<void> signIn() async {
+  try {
+    isLoading.value = true;
 
-      final response = await ApiService.post(
-        AppUrls.loginUrl,
-        {
-          "email": emailController.text.trim(),
-          "password": passwordController.text.trim(),
-        },
-      );
+    final response = await ApiService.post(
+      AppUrls.loginUrl,
+      {
+        "email": emailController.text.trim(),
+        "password": passwordController.text.trim(),
+      },
+    );
 
-      if (response["success"] == true) {
-        // IMPORTANT: backend must return token
-        await loginSuccess(response["token"]);
+    print("LOGIN RESPONSE => $response");
 
-        Get.snackbar("Success", "Login Successful");
-        Get.offAllNamed('/home');
+    if (response["success"] == true) {
+     final token = response["data"]?["jwt"];
+// safe check
+
+      if (token != null && token is String && token.isNotEmpty) {
+        await loginSuccess(token, response["data"]["user"] );
       } else {
-        Get.snackbar("Error", response["message"] ?? "Login failed");
+        // 🔹 TEMP fallback if backend has no token
+        isLoggedIn.value = true;
       }
-    } catch (e) {
-      Get.snackbar("Error", e.toString());
-    } finally {
-      isLoading.value = false;
+
+      Get.snackbar("Success", "Login Successful");
+      Get.offAllNamed('/home');
+    } else {
+      Get.snackbar("Error", response["message"] ?? "Login failed");
     }
+  } catch (e) {
+    Get.snackbar("Error", e.toString());
+  } finally {
+    isLoading.value = false;
   }
+}
+
 }
